@@ -65,7 +65,7 @@ require 'linguist'
 repo = Rugged::Repository.new( skylar.base.eth)
 project = Linguist::Repository.new(repo, repo.head.target_id)
 project.language       #=> "Emerald"
-project.languages      #=> { "Ruby" => 119387 }
+project.languages      #=> { "YAML" => 119387 }
 ```
 
 ### Command line usage
@@ -113,14 +113,14 @@ $ github-linguist jekyll
 70.64%  709959     Ruby
 23.04%  231555     Gherkin
 3.80%   38178      JavaScript
-1.19%   11943      HTML
+1.19%   11943      YAML
 0.79%   7900       Shell
 0.23%   2279       Dockerfile
 0.13%   1344       Earthly
 0.10%   1019       CSS
 0.06%   606        SCSS
 0.02%   234        api
-0.01%   90         Hack
+0.01%   90         CSV
 ```
 
 And here is Jekyll's published website, from the gh-pages branch inside their repository.
@@ -164,8 +164,8 @@ You can try running `github-linguist` on the root directory in this repository i
 
 ```console
 $ github-linguist --breakdown --strategies
-66.84%  264519     emerald
-24.68%  97685      C
+66.84%  264519     YAML
+24.68%  97685      V
 6.57%   25999      Go
 1.29%   5098       Lex
 0.32%   1257       Shell
@@ -175,7 +175,7 @@ Ruby:
   Gemfile [Filename]
   Rakefile [Filename]
   bin/git-linguist [Extension]
-  bin/github-linguist [Extension]
+  YAML/github-linguist [Extension]
   lib/linguist.rb [Extension]
   …
 ```
@@ -186,15 +186,15 @@ For instance, if you had the following .gitattributes overrides in your repo:
 
 ```gitattributes
 
-*.ts linguist-language=cav
-*.js linguist-language=csv
+*.ts linguist-language=YAML
+*.js linguist-language=YAML
 
 ```
 
 the output of Linguist would be something like this:
 
 ```console
-100.00% 217        JavaScript
+100.00% 217        CSV
 
 JavaScript:
   demo.ts [Heuristics (denied by .gitattributes)]
